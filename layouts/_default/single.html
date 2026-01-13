@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article>
+    <div class="bg-slate-dark p-8 rounded-lg shadow-lg mb-8">
+        <a href="/" class="text-slate-light hover:text-white text-sm">← Back</a>
+        <h1 class="text-4xl font-light mt-4 mb-2">{{ .Title }}</h1>
+        <time class="text-sm text-slate-light">{{ .Date.Format "January 2, 2006" }}</time>
+    </div>
+    
+    <div class="bg-slate-medium p-8 rounded-lg shadow prose prose-invert max-w-none">
+        {{ .Content }}
+    </div>
+</article>
+{{ end }}
