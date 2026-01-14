@@ -1,15 +1,31 @@
 {{ define "main" }}
 <div class="bg-slate-dark p-8 rounded-lg shadow-lg mb-8">
-    <h1 class="text-4xl font-light mb-2">{{ site.Title }}</h1>
-    <p class="text-slate-light">{{ site.Params.description }}</p>
+    <h1 class="text-4xl font-light mb-4">{{ site.Title }}</h1>
+    <div class="flex items-center gap-4">
+        <p class="text-slate-light">{{ site.Params.description }}</p>
+        <div class="flex-1"></div>
+        {{ with site.Params.github }}
+        <a href="{{ . }}" class="text-white hover:text-slate-light transition"
+            >GitHub</a
+        >
+        {{ end }} {{ with site.Params.linkedin }}
+        <a href="{{ . }}" class="text-white hover:text-slate-light transition"
+            >LinkedIn</a
+        >
+        {{ end }}
+    </div>
 </div>
 
 <div class="space-y-6">
     {{ range .Pages }}
     <article class="bg-slate-medium p-6 rounded-lg shadow">
-        <time class="text-sm text-slate-light">{{ .Date.Format "2006-01-02" }}</time>
+        <time class="text-sm text-slate-light"
+            >{{ .Date.Format "2006-01-02" }}</time
+        >
         <h2 class="text-2xl font-light mt-2 mb-3">
-            <a href="{{ .Permalink }}" class="hover:text-slate-light transition">{{ .Title }}</a>
+            <a href="{{ .Permalink }}" class="hover:text-slate-light transition"
+                >{{ .Title }}</a
+            >
         </h2>
         {{ if .Summary }}
         <p class="text-white/90">{{ .Summary }}</p>

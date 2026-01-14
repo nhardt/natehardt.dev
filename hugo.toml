@@ -4,9 +4,6 @@ title = 'Nate Hardt'
 paginate = 10
 
 [params]
-  description = "Personal site of Nate Hardt"
-
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
+  description = "Dev blog"
+  github = "https://github.com/nhardt"
+  linkedin = "https://linkedin.com/in/natehardt"
